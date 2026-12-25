@@ -1,12 +1,10 @@
 #include QMK_KEYBOARD_H
 
 #define _COLEMAK 0
-#define _QUERTY 1
-#define _NAV 2
-#define _NUMBER 3
-#define _SYMBOL 4
-#define _SHIFT 5
-#define _DEAD 6
+#define _NUMBER 1
+#define _SYMBOL 2
+#define _NAV 3
+#define _DEADLOCK 4
 
 // Colemak
 // Left-hand home row mod
@@ -39,9 +37,11 @@
 #define M_RSYM MO(_SYMBOL)
 #define M_LSFT OSM(MOD_LSFT)
 
-// Temp
-#define M_DJ LT(_DEAD, KC_J)
-#define M_DK LT(_DEAD, KC_K)
+
+enum {
+    TD_F1_DL,
+};
+
 
 enum custom_keycodes {
   PUNCT1 = SAFE_RANGE,
@@ -68,13 +68,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [_COLEMAK] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     KC_CAPS, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_NO,
+     KC_CAPS, TD(TD_F1_DL), KC_2, KC_3,  KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_NO,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_TAB,  KC_Q,    KC_W,    KC_F,    KC_P,    KC_V,                               M_DJ,    KC_L,    KC_U,    KC_Y,    PUNCT3,  KC_NO,
+     KC_TAB,  KC_Q,    KC_W,    KC_F,    KC_P,    KC_V,                               KC_J,    KC_L,    KC_U,    KC_Y,    PUNCT3,  KC_NO,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
      KC_ESC,  KC_A,    HOME_CR, HOME_CS, HOME_CT, KC_G,                               KC_H,    HOME_CN, HOME_CE, HOME_CI, KC_O,    KC_ENT,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_DEL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_B,    KC_MUTE,          KC_LGUI, M_DK,    KC_M,    PUNCT1,  PUNCT2,  KC_QUOT, KC_NO,
+     KC_DEL,  KC_Z,    KC_X,    KC_C,    KC_D,    KC_B,    KC_MUTE,          KC_LGUI, KC_K,    KC_M,    PUNCT1,  PUNCT2,  KC_QUOT, KC_NO,
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                     M_LSYM,  M_NAV,   M_LSFT,                    M_RSYM,  M_NUM,   KC_BSPC
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
@@ -122,21 +122,56 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
   ),
 
-
-  [_DEAD] = LAYOUT(
+  [_DEADLOCK] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
+     KC_ESC,  _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
+     KC_4,    KC_1,    KC_Q,    KC_W,    KC_E,    KC_R,                               _______, _______, _______, _______, _______, _______, 
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     _______, _______, _______, _______, _______, _______,                            _______, _______, _______, _______, _______, _______,
+     KC_3,    KC_2,    KC_A,    KC_S,    KC_D,    KC_F,                               _______, _______, _______, _______, _______, _______, 
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     _______, _______, _______, _______, _______, _______, _______,          _______, _______, _______, _______, _______, _______, _______,
+     KC_TAB,  KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    _______,          _______, _______, _______, _______, _______, _______, _______,
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                    _______, _______, _______,                   _______, _______, _______
+                                    KC_LSFT, KC_SPC,  KC_LCTL,                   _______, _______, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
   )
 };
+
+void td_f1_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 1) {
+        if (state->pressed) {
+            // Held for 350ms -> toggle between _DEADLOCK and _COLEMAK
+            if (IS_LAYER_ON(_DEADLOCK)) {
+                layer_move(_COLEMAK);
+            } else {
+                layer_move(_DEADLOCK);
+            }
+        } else {
+            // Tapped -> send normal F1 on either layer
+            register_code(KC_F1);
+        }
+    }
+}
+
+void td_f1_reset(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 1 && !state->pressed) {
+        unregister_code(KC_F1);
+    }
+}
+
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_F1_DL] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_f1_finished, td_f1_reset),
+};
+
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case TD(TD_F1_DL):
+            return 350;
+        default:
+            return TAPPING_TERM;
+    }
+}
+
 
 uint8_t mod_state;
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
